@@ -50,6 +50,16 @@ public class Lox {
         for (Token token : tokens) {
             System.out.println(token);
         }
+        Parser parser = new Parser(tokens);
+        try {
+            List<Stmt> statements = parser.parse();
+            new Interpreter().interpret(statements);
+        } catch (ParseError e) {
+            System.out.println("Parse error at token " + e.getToken() + ": " + e.getMessage());
+        } catch (EvaluateError e) {
+            System.out.println("Evaluate error: " + e.getMessage());
+        }
+
         return Optional.empty();
     }
 }

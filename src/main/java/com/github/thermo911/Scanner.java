@@ -1,41 +1,39 @@
 package com.github.thermo911;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.github.thermo911.TokenType.*;
+import static java.util.Map.entry;
 
 public class Scanner {
 
     private static final Map<String, TokenType> KEYWORDS;
     static {
-        KEYWORDS = new HashMap<>();
-        KEYWORDS.put("and", AND);
-        KEYWORDS.put("class", CLASS);
-        KEYWORDS.put("else", ELSE);
-        KEYWORDS.put("false", FALSE);
-        KEYWORDS.put("for", FOR);
-        KEYWORDS.put("fun", FUN);
-        KEYWORDS.put("if", IF);
-        KEYWORDS.put("nil", NIL);
-        KEYWORDS.put("or", OR);
-        KEYWORDS.put("print", PRINT);
-        KEYWORDS.put("return", RETURN);
-        KEYWORDS.put("super", SUPER);
-        KEYWORDS.put("this", THIS);
-        KEYWORDS.put("true", TRUE);
-        KEYWORDS.put("var", VAR);
-        KEYWORDS.put("while", WHILE);
+        KEYWORDS = Map.ofEntries(
+                entry("and", AND),
+                entry("class", CLASS),
+                entry("else", ELSE),
+                entry("false", FALSE),
+                entry("for", FOR),
+                entry("fun", FUN),
+                entry("if", IF),
+                entry("nil", NIL),
+                entry("or", OR),
+                entry("print", PRINT),
+                entry("return", RETURN),
+                entry("super", SUPER),
+                entry("this", THIS),
+                entry("true", TRUE),
+                entry("var", VAR),
+                entry("while", WHILE));
     }
 
     private final String source;
+    private final List<Token> tokens = new ArrayList<>();
 
     private int start;
     private int current;
     private int line = 1;
-    private List<Token> tokens = new ArrayList<>();
 
     public Scanner(String source) {
         this.source = source;
